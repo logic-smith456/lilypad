@@ -7,12 +7,15 @@ const deployPayments: DeployFunction = async function (hre: HardhatRuntimeEnviro
   const {
     admin,
   } = await getNamedAccounts()
-  const tokenContract = await deployments.get('LilypadToken')
   await deploy("LilypadPayments", {
     from: admin,
     args: [],
     log: true,
   })
+
+  const tokenContract = await deployments.get('LilypadToken')
+  const paymentsContract = await deployments.get('LilypadPayments')
+
   await execute(
     'LilypadPayments',
     {
@@ -22,9 +25,7 @@ const deployPayments: DeployFunction = async function (hre: HardhatRuntimeEnviro
     'initialize',
     tokenContract.address
   )
-  console.log('--------------------------------------------')
-  console.log(tokenContract.address)
-  const paymentsContract = await deployments.get('LilypadPayments')
+
   await execute(
     'LilypadToken',
     {
@@ -34,8 +35,7 @@ const deployPayments: DeployFunction = async function (hre: HardhatRuntimeEnviro
     'setControllerAddress',
     paymentsContract.address
   )
-  console.log('--------------------------------------------')
-  console.log(paymentsContract.address)
+
   return true
 }
 
